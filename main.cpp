@@ -1,16 +1,16 @@
 #include <FL/Fl.H>
-#include <FL/Fl_Window.H>
-#include <FL/Fl_Box.H>
+#include <window/window.h>
 
-//Test code from the documentation: https://www.fltk.org/doc-1.4/basics.html#:~:text=int%20main(,%7D
-int main(int argc, char **argv) {
-    Fl_Window *window = new Fl_Window(340, 180);
-    Fl_Box *box = new Fl_Box(20, 40, 300, 100, "Hello, World!");
-    box->box(FL_UP_BOX);
-    box->labelfont(FL_BOLD + FL_ITALIC);
-    box->labelsize(36);
-    box->labeltype(FL_SHADOW_LABEL);
+int main(int argc, char **argv) 
+{
+    custom::Window *window = new custom::Window(500, 500, "Self-Manager");
+
+    window->begin();
+    window->bar = new custom::Titlebar(0, 0, window->w(), 30, FL_BLACK, window);
+    window->content = new Fl_Box(0, 30, window->w(), window->h()-30, "Main Content");
+    window->content->box(FL_UP_BOX);
     window->end();
-    window->show(argc, argv);
+
+    window->show();
     return Fl::run();
 }
